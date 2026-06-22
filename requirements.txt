@@ -1,0 +1,8 @@
+openai>=1.30.0
+pydantic>=2.0.0
+sqlalchemy>=2.0.0
+python-dotenv>=1.0.0
+pycountry>=23.12.11
+flask>=3.0.0
+flask-cors>=4.0.0
+# psycopg2-binary>=2.9.0  # uncomment if connecting to PostgreSQL

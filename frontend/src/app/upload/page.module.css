@@ -1,0 +1,315 @@
+.page {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; }
+}
+
+/* ── Left column ── */
+.left { display: flex; flex-direction: column; gap: 20px; }
+
+.heading {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.subheading {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ── Drop zone ── */
+.dropZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 24px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  min-height: 160px;
+}
+
+.dropZone:hover, .dragging {
+  border-color: var(--accent);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.dropIcon { font-size: 36px; }
+
+.dropLabel {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.dropHint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.dropError {
+  font-size: 12px;
+  color: var(--red);
+  margin-top: 4px;
+}
+
+/* ── History ── */
+.historyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.refreshBtn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 12px;
+  transition: color 0.15s;
+}
+
+.refreshBtn:hover { color: var(--text); }
+
+.noJobs {
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 12px 0;
+}
+
+.jobList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jobItem {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jobItem:hover, .jobItemActive {
+  border-color: var(--accent);
+}
+
+.jobItemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jobItemId { font-weight: 600; font-size: 13px; }
+
+.jobItemStage { font-size: 12px; color: var(--text-muted); }
+
+.jobItemDate { font-size: 11px; color: var(--text-muted); }
+
+/* ── Right column ── */
+.right {
+  position: sticky;
+  top: 88px;
+}
+
+.emptyPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 320px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+.emptyIcon { font-size: 40px; }
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+}
+
+/* ── Job panel ── */
+.jobPanel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.jobHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.jobId { font-size: 12px; color: var(--text-muted); }
+
+.jobStage { font-size: 16px; font-weight: 600; margin-top: 2px; }
+
+.jobMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Stage progress */
+.stages {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stageRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.stageDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.stageDone .stageDot  { background: var(--green); }
+.stageActive .stageDot { background: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,0.25); }
+.stageDone .stageLabel  { color: var(--green); }
+.stageActive .stageLabel { color: var(--text); font-weight: 600; }
+
+/* Observability metrics */
+.metrics {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.metricsTitle {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.metricsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.metricsTable th {
+  text-align: right;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.metricsTable th:first-child { text-align: left; }
+
+.metricsTable td {
+  padding: 5px 8px;
+  text-align: right;
+  color: var(--text);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.metricsTable td:first-child {
+  text-align: left;
+  font-family: var(--font);
+  color: var(--text-muted);
+}
+
+.metricMuted { color: var(--text-muted) !important; }
+
+.metricsTotal td {
+  border-top: 1px solid var(--border);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.metricsTotal td:first-child { color: var(--text); font-weight: 700; }
+
+/* Log feed */
+.logWrap {
+  height: 260px;
+  overflow-y: auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.logEmpty { color: var(--text-muted); }
+
+.logRow {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.logTs { color: var(--text-muted); flex-shrink: 0; }
+.logMsg { color: var(--text); }
+
+.crmLink {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(99,102,241,0.05);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.crmLink:hover {
+  background: rgba(99,102,241,0.12);
+  text-decoration: none;
+}
